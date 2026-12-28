@@ -344,6 +344,56 @@
     });
   });
 
+  /* Google reviews: fetched live for the banner badge and the section, where they are towed past one card at a time */
+  var google = $('.google');
+  if (google && 'IntersectionObserver' in window) (function () {
+    var tow = $('.g-tow', google), track = $('.g-track', google), seen = false, busy = false, rest = 0;
+    function el(tag, cls, words) { var e = document.createElement(tag); if (cls) e.className = cls; if (words) e.textContent = words; return e; }
+    function rate(e, n) { e.style.setProperty('--n', n); e.setAttribute('role', 'img'); e.setAttribute('aria-label', n + ' out of 5 stars'); return e; }
+    function out(tag, words, url) { var a = el(url ? 'a' : tag, '', words); if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } return a; }
+    function card(v) {
+      var li = el('li', 'g-card'), who = el('div', 'g-who'), face = el('span', 'g-face', v.name.charAt(0).toUpperCase()), id = el('div'), name = el('b'), words = el('p', 'g-text short', v.text), foot = el('div', 'g-more');
+      if (v.photo) { var im = el('img'); im.alt = ''; im.referrerPolicy = 'no-referrer'; im.onload = function () { face.textContent = ''; face.append(im); }; im.src = v.photo; }
+      name.append(out('span', v.name, v.profile)); id.append(name, el('small', '', v.when)); who.append(face, id);
+      var more = el('button', '', 'Read more'); more.type = 'button'; more.setAttribute('aria-expanded', 'false'); more.setAttribute('aria-label', 'Read more of the review by ' + v.name);
+      more.addEventListener('click', function () { var small = words.classList.toggle('short'); more.textContent = small ? 'Read more' : 'Show less'; more.setAttribute('aria-expanded', !small); more.setAttribute('aria-label', more.textContent + ' of the review by ' + v.name); });
+      foot.append(more); if (v.url) foot.append(out('a', 'View on Google Maps', v.url));
+      li.append(who, rate(el('span', 'stars'), v.stars), words, foot); return li;
+    }
+    function fit() {
+      $$('.g-card', track).forEach(function (c) { var t = $('.g-text', c); if (t.classList.contains('short')) $('button', c).hidden = t.scrollHeight <= t.clientHeight + 2; });
+      $('.g-arrows', tow).hidden = track.scrollWidth <= track.clientWidth + 2;
+    }
+    /* the end card joins the other end, so the line of cards never runs out */
+    function move(dir) {
+      var c = track.children, step = c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : 0, x = track.scrollLeft;
+      if (!step || track.scrollWidth <= track.clientWidth + 2) return;
+      if (dir > 0 && x + track.clientWidth >= track.scrollWidth - 4) { track.append(c[0]); track.scrollLeft = x = x - step; }
+      if (dir < 0 && x < 4) { track.prepend(c[c.length - 1]); track.scrollLeft = x = x + step; }
+      track.scrollTo({ left: x + dir * step, behavior: still ? 'auto' : 'smooth' });
+    }
+    $$('.g-arrows button', tow).forEach(function (b, i) { b.addEventListener('click', function () { rest = Date.now() + 12000; move(i ? 1 : -1); }); });
+    tow.addEventListener('mouseenter', function () { busy = true; }); tow.addEventListener('mouseleave', function () { busy = false; });
+    track.addEventListener('touchstart', function () { rest = Date.now() + 12000; }, { passive: true });
+    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }, { threshold: .3 }).observe(tow);
+    if (!still) setInterval(function () {
+      if (seen && !busy && !document.hidden && Date.now() > rest && !tow.contains(document.activeElement) && !$('[aria-expanded="true"]', tow)) move(1);
+    }, 4000);
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    fetch('/api/google-reviews').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) {
+        if (!d.rating) return;
+        var badge = $('.g-badge'), mark = $('.stars', badge), score = $('.g-num', badge), full = d.rating.toFixed(1);
+        score.textContent = full; rate(mark, d.rating); score.hidden = mark.hidden = false;
+        $('.g-count', badge).textContent = d.count.toLocaleString('en-IN') + ' Google review' + (d.count === 1 ? '' : 's');
+        $('.g-num', google).textContent = d.rating.toFixed(1); rate($('.g-total .stars', google), d.rating);
+        $('.g-count', google).textContent = d.count + ' Google review' + (d.count === 1 ? '' : 's'); $('.g-total', google).hidden = false;
+        var list = d.reviews.filter(function (v) { return v.text; });
+        if (!list.length) return;
+        list.forEach(function (v) { track.append(card(v)); }); tow.hidden = false; fit();
+      }).catch(function () { /* the links to Google are still shown */ });
+  })();
+
   /* Testimonials added from manage.html appear above the original ones, newest first */
   var fresh = $('#new-reviews');
   if (fresh) {

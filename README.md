@@ -26,6 +26,11 @@ No email is sent locally unless RESEND_API_KEY is set in `.env.local`.
 | `RESEND_API_KEY` | The key from Resend |
 | `ENQUIRY_TO` | Where enquiries go. Separate several addresses with commas |
 | `ENQUIRY_FROM` | For example `Apvik Website <website@apvikabroadstudies.com>` |
+| `GOOGLE_PLACES_API_KEY` | Key for the live Google rating and reviews on the homepage |
+
+For the Google key: in Google Cloud turn on billing and "Places API (New)", create an API key and restrict it to that API.
+Each homepage visit uses one request (it fills both the banner badge and the reviews section). Set a daily quota there to control the cost;
+when it is used up, or without a key, the badge and the section show only their links to Google.
 
 5. Redeploy, then send one test enquiry and add one test testimonial.
 

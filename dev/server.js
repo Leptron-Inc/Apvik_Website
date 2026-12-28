@@ -15,8 +15,11 @@ if (!process.env.DATABASE_URL) {
   globalThis.__localDb = new PGlite(process.env.LOCAL_DB || path.join(ROOT, 'dev', 'data'));
 }
 
+// Local preview of the Google section until GOOGLE_PLACES_API_KEY is set. The file is not in Git or on Vercel.
+try { globalThis.__googlePreview = JSON.parse(fs.readFileSync(path.join(ROOT, 'dev', 'google-preview.json'), 'utf8')); } catch { /* optional file */ }
+
 const ROUTES = {};
-for (const n of ['enquiry', 'login', 'testimonials', 'photo']) ROUTES['/api/' + n] = (await import(`../api/${n}.js`)).default;
+for (const n of ['enquiry', 'login', 'testimonials', 'photo', 'google-reviews']) ROUTES['/api/' + n] = (await import(`../api/${n}.js`)).default;
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml', woff: 'font/woff', woff2: 'font/woff2', mp4: 'video/mp4', pdf: 'application/pdf' };
 
 http.createServer(async (req, res) => {
