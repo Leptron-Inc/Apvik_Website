@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/m/:page*", "destination": "/:page*", "permanent": true }
+  ]
+}

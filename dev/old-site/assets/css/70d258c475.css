@@ -1,0 +1,117 @@
+
+                #wchatPurplebear-live-chat {
+                    display: block;
+                    left: calc(100% - 90px);
+                    top: calc(100% - 90px);
+                    width: 65px;
+                    height: 65px;
+                    position: absolute;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-head {
+                    background: linear-gradient(115deg, #33bdb4ff, #99fa87ff);
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-head:after {
+                    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 24 150 28'%3E%3Cdefs%3E%3Cpath id='gentle-wave' d='M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z'%3E%3C/path%3E%3C/defs%3E%3Cg%3E%3Cuse xlink:href='%23gentle-wave' x='30' y='3' fill='%23ffffffff'%3E%3C/use%3E%3C/g%3E%3C/svg%3E");
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-controller {
+                    width: 65px;
+                    height: 65px;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-controller__wrap {
+                    background: linear-gradient(115deg, #33bdb4ff, #99fa87ff);
+                    padding-top: 12px;
+                    padding-right: 12px;
+                    padding-bottom: 12px;
+                    padding-left: 12px;
+                    border-style: solid;
+                    border-color: #000000ff;
+                    border-radius: 50px;
+                    border-width: 0px;
+                    box-sizing: border-box;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-main {
+                    width: 370px;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-head__content {
+                    gap: 15px;
+                    color: #ffffffff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-head__item-label {
+                    color: #ffffffff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-head__item-name {
+                    color: #ffffffff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-body__item-btn {
+                    background: linear-gradient(115deg, #33bdb4ff, #99fa87ff);
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-body {
+                    background-color: #ffffffff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-controller__wrap path {
+                    fill: #ffffffff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-controller__wrap circle {
+                    fill: #ffffffff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-controller__wrap rect {
+                    fill: #ffffffff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-controller__wrap svg .change-color-fill {
+                    fill: #33bdb4ff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-controller__wrap svg .change-color-stroke {
+                    stroke: #33bdb4ff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-greeting {
+                    
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-pending {
+                    
+                    color: #ffffffff;
+                    background-color: #ff0000ff;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-label {
+                    
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-item__name {
+                    color: #000;
+                }
+
+                .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-item__label {
+                    color: #000000ff;
+                }
+
+
+                
+                        
+
+
+                        .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-item[data-repeater-id="A5CWUg"] .k-popup__chat-item__icon {
+                            inset: 0; width: 100%; height: 100%;
+                        }
+
+                        .k-popup__chat-wrap[data-id="Oz5UQ"] .k-popup__chat-item[data-repeater-id="A5CWUg"] .k-popup__chat-item__icon svg {
+                            width: 100%; height: 100%;
+                        }
+                    
+            

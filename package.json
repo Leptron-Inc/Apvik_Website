@@ -1,0 +1,14 @@
+{
+  "name": "apvik-abroad-studies",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/server.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}
